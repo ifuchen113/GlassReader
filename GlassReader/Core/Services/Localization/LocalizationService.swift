@@ -30,6 +30,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
 }
 
 enum LKey: String {
+    case background, glass, black, white, gray, ivory, red, green, blue
     case defaultStatus, openLocalFile, chooseReaderFile, open, cancel
     case privateOn, privateOff, noReadablePages, archiveNeedsPasswordStatus, archiveMightNeedPassword
     case archivePasswordFailed, cannotOpen, passwordCancelled, favoriteRemoved, favoriteAdded, alreadyFavorite
@@ -55,6 +56,15 @@ struct Localizer {
     }
 
     private static let translations: [LKey: [AppLanguage: String]] = [
+        .background: [.zh: "阅读背景", .en: "Page background", .ja: "背景", .ko: "배경", .ru: "Фон", .fr: "Fond", .de: "Hintergrund", .es: "Fondo"],
+        .glass: [.zh: "默认渐变", .en: "Default gradient", .ja: "標準グラデーション", .ko: "기본 그라데이션", .ru: "Градиент", .fr: "Dégradé", .de: "Farbverlauf", .es: "Degradado"],
+        .black: [.zh: "黑色", .en: "Black", .ja: "黒", .ko: "검정", .ru: "Чёрный", .fr: "Noir", .de: "Schwarz", .es: "Negro"],
+        .white: [.zh: "白色", .en: "White", .ja: "白", .ko: "흰색", .ru: "Белый", .fr: "Blanc", .de: "Weiß", .es: "Blanco"],
+        .gray: [.zh: "灰色", .en: "Gray", .ja: "グレー", .ko: "회색", .ru: "Серый", .fr: "Gris", .de: "Grau", .es: "Gris"],
+        .ivory: [.zh: "米白", .en: "Ivory", .ja: "アイボリー", .ko: "아이보리", .ru: "Слоновая кость", .fr: "Ivoire", .de: "Elfenbein", .es: "Marfil"],
+        .red: [.zh: "红色", .en: "Red", .ja: "赤", .ko: "빨강", .ru: "Красный", .fr: "Rouge", .de: "Rot", .es: "Rojo"],
+        .green: [.zh: "绿色", .en: "Green", .ja: "緑", .ko: "초록", .ru: "Зелёный", .fr: "Vert", .de: "Grün", .es: "Verde"],
+        .blue: [.zh: "蓝色", .en: "Blue", .ja: "青", .ko: "파랑", .ru: "Синий", .fr: "Bleu", .de: "Blau", .es: "Azul"],
         .defaultStatus: [.zh: "打开一个文件夹、PDF、ZIP/CBZ 或图片开始阅读", .en: "Open a folder, PDF, ZIP/CBZ, or image to start reading", .ja: "フォルダ、PDF、ZIP/CBZ、画像を開いて読み始めます", .ko: "폴더, PDF, ZIP/CBZ 또는 이미지를 열어 읽기 시작", .ru: "Откройте папку, PDF, ZIP/CBZ или изображение", .fr: "Ouvrez un dossier, PDF, ZIP/CBZ ou une image", .de: "Ordner, PDF, ZIP/CBZ oder Bild öffnen", .es: "Abre una carpeta, PDF, ZIP/CBZ o imagen"],
         .openLocalFile: [.zh: "打开本地文件", .en: "Open Local File", .ja: "ローカルファイルを開く", .ko: "로컬 파일 열기", .ru: "Открыть файл", .fr: "Ouvrir un fichier", .de: "Datei öffnen", .es: "Abrir archivo"],
         .chooseReaderFile: [.zh: "选择要阅读的本地文件", .en: "Choose local content to read", .ja: "読むファイルを選択", .ko: "읽을 파일 선택", .ru: "Выберите файл для чтения", .fr: "Choisir un fichier à lire", .de: "Datei zum Lesen wählen", .es: "Elige un archivo para leer"],
