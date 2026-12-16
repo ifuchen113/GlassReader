@@ -5,6 +5,7 @@ import SwiftUI
 
 struct ReaderView: View {
     @EnvironmentObject private var library: ReaderLibrary
+    @AppStorage("backgroundStyle") private var backdrop = BackdropStyle.glass
     @Binding var showsTopOverlay: Bool
     let sidebarIsDocked: Bool
     @State private var showsBottomOverlay = false
@@ -32,6 +33,7 @@ struct ReaderView: View {
                                 .id(library.activeTabID)
                                 .padding(.horizontal, library.isFocusMode ? 0 : 8)
                                 .padding(.vertical, library.isFocusMode ? 0 : 6)
+                                .background { backdrop.color }
                         }
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -58,11 +60,8 @@ struct ReaderView: View {
                                 .padding(.trailing, 22)
                                 .padding(.bottom, 8)
                         }
-                        .background(
-                            library.isImmersiveMode
-                                ? AnyShapeStyle(.ultraThinMaterial)
-                                : AnyShapeStyle(.clear)
-                        )
+                        .background(.ultraThinMaterial)
+                        .background { overlayBacking }
                         .transition(.move(edge: .top).combined(with: .opacity))
                         .zIndex(2)
                     }
@@ -74,6 +73,7 @@ struct ReaderView: View {
                             .padding(.horizontal, 80)
                             .padding(.bottom, 18)
                             .background(.ultraThinMaterial)
+                            .background { overlayBacking }
                             .transition(.move(edge: .bottom).combined(with: .opacity))
                             .zIndex(2)
                     }
@@ -103,6 +103,13 @@ struct ReaderView: View {
         }
         .animation(.easeOut(duration: 0.16), value: showsTopOverlay)
         .animation(.easeOut(duration: 0.16), value: showsBottomOverlay)
+    }
+
+    // Keep the canvas color out of translucent controls floating above the pages.
+    @ViewBuilder private var overlayBacking: some View {
+        if !library.pages.isEmpty && backdrop != .glass {
+            Color(nsColor: .windowBackgroundColor)
+        }
     }
 
     private var toolbarLeadingPadding: CGFloat {
