@@ -68,6 +68,8 @@ struct SidebarView: View {
                     )
                 }
 
+                BackgroundSettings()
+
                 ViewSettingRow(title: "Language") {
                     SidebarFixedDropdown(
                         title: library.language.nativeName,
