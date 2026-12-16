@@ -11,6 +11,7 @@ GlassReader 是一款原生 macOS 漫画与图像阅读器，使用 Swift、Swif
 - 单页/双页、LTR/RTL、跨页重新匹配
 - 适应屏幕、适应宽度、原始大小、填满屏幕等显示方式
 - 多标签页、收藏、历史记录、阅读进度与重启恢复
+- 阅读背景可选七种纯色或默认渐变，选择自动保存，仅作用于漫画画布
 - 缩略图、进度条、幻灯片、全屏和沉浸模式
 - 中文、英文、日文、韩文、俄文、法文、德文和西班牙文界面文本
 
@@ -97,6 +98,7 @@ GlassReader is a native macOS comic and image reader built with Swift, SwiftUI, 
 - Single-page and two-page layouts, LTR/RTL reading, and spread realignment
 - Fit to screen, fit to width, actual size, and fill screen display modes
 - Multiple tabs, favorites, history, reading progress, and session restoration
+- Seven solid colors or the default gradient for the comic canvas, with your selection saved automatically
 - Thumbnails, progress controls, slideshow, full-screen, and immersive modes
 - Interface text in Chinese, English, Japanese, Korean, Russian, French, German, and Spanish
 
